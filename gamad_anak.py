@@ -7,7 +7,7 @@ from urllib.parse import quote
 
 from flask import Flask, request, render_template, abort, redirect, url_for
 from werkzeug.security import generate_password_hash, check_password_hash
-קור
+
 
 DB_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "gamad.db")
 COFFEE_URL = "https://paypal.me/BgSystemDev"
