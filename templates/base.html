@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}גמד וענק{% endblock %}</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎁</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="blobs" aria-hidden="true">
+        <span class="blob b1"></span>
+        <span class="blob b2"></span>
+        <span class="blob b3"></span>
+    </div>
+    <main class="card">
+        <a href="{{ url_for('home') }}" class="logo">🎁 גמד וענק</a>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        שאלות, הערות או רעיונות?
+        <a href="mailto:bg.systemdev@gmail.com" dir="ltr">bg.systemdev@gmail.com</a>
+    </footer>
+
+    <script>
+        document.querySelectorAll("[data-copy]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                var text = btn.getAttribute("data-copy");
+                var done = function () {
+                    var old = btn.textContent;
+                    btn.textContent = "הועתק ✓";
+                    btn.classList.add("copied");
+                    setTimeout(function () {
+                        btn.textContent = old;
+                        btn.classList.remove("copied");
+                    }, 1500);
+                };
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(text).then(done);
+                } else {
+                    var t = document.createElement("textarea");
+                    t.value = text;
+                    document.body.appendChild(t);
+                    t.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(t);
+                    done();
+                }
+            });
+        });
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

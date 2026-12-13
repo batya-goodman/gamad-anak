@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}{{ game.name }} · גמד וענק{% endblock %}
+
+{% block content %}
+<h1>המשחק נפתח! 🎉</h1>
+<p class="sub">ההגרלה כבר בוצעה. אף אחד לא יכול לראות את התוצאות של אחרים, גם לא מי שפתח את המשחק.</p>
+
+<div class="field">
+    <div class="label">קישור למשחק</div>
+    <div class="copy-row">
+        <code dir="ltr">{{ link }}</code>
+        <button type="button" class="btn small" data-copy="{{ link }}">העתק</button>
+    </div>
+</div>
+
+<div class="field">
+    <div class="label">קוד המשחק</div>
+    <div class="copy-row">
+        <code dir="ltr">{{ game.code }}</code>
+        <button type="button" class="btn small" data-copy="{{ game.code }}">העתק</button>
+    </div>
+</div>
+
+<div class="field">
+    <div class="label">סיסמה</div>
+    <div class="copy-row">
+        <code dir="ltr">{{ game.pin }}</code>
+        <button type="button" class="btn small" data-copy="{{ game.pin }}">העתק</button>
+    </div>
+</div>
+
+<div class="actions">
+    <button type="button" class="btn" data-copy="{{ message }}">העתק הזמנה מוכנה</button>
+    <a class="btn whatsapp" href="{{ whatsapp }}" target="_blank" rel="noopener">שליחה בווטסאפ</a>
+</div>
+
+<p class="hint">כדאי לשמור את הכתובת של הדף הזה כדי לחזור אליו.</p>
+<p class="hint">גם את/ה משתתף/ת? היכנסו <a href="{{ link }}">לדף המשחק</a> כמו כולם.</p>
+
+{% if coffee_url %}
+<a class="coffee" href="{{ coffee_url }}" target="_blank" rel="noopener">☕ נהניתם? אפשר לקנות לי קפה</a>
+{% endif %}
+{% endblock %}

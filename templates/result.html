@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}{{ game.name }} · גמד וענק{% endblock %}
+
+{% block content %}
+<p class="sub">היי {{ me }},</p>
+
+<div class="reveal">
+    <div class="gift">🎁</div>
+    <p class="reveal-label">את/ה הגמד/ה של</p>
+    <div class="target">{{ target }}</div>
+</div>
+
+{% if first_time %}
+<div class="notice">הקוד האישי נשמר. תזכרו אותו כדי להיכנס שוב.</div>
+{% endif %}
+
+<p class="hint center">ששש... זה סוד 🤫</p>
+
+{% if coffee_url %}
+<a class="coffee" href="{{ coffee_url }}" target="_blank" rel="noopener">☕ נהניתם? אפשר לקנות לי קפה</a>
+{% endif %}
+{% endblock %}

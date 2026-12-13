@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}{{ game.name }} · גמד וענק{% endblock %}
+
+{% block content %}
+<h1>{{ game.name }}</h1>
+<p class="sub">בוחרים את השם שלכם, מקלידים את הסיסמה שקיבלתם וקוד אישי.</p>
+
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+
+<form method="post">
+    <label>
+        מי את/ה?
+        <select name="name" id="name" required>
+            <option value="" disabled {% if not selected %}selected{% endif %}>בחרו שם</option>
+            {% for p in names %}
+            <option value="{{ p.name }}" data-new="{{ 1 if p.is_new else 0 }}" {% if p.name == selected %}selected{% endif %}>{{ p.name }}</option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <label>
+        סיסמת המשחק
+        <input name="pin" required autocomplete="off">
+    </label>
+
+    <div class="first-note" id="first-note" hidden>
+        👋 זו הכניסה הראשונה שלך. בחר/י קוד אישי והקלד/י אותו פעמיים. אי אפשר לשחזר אותו אחר כך, אז כדאי לזכור.
+    </div>
+
+    <label>
+        <span id="personal-label">קוד אישי</span>
+        <span class="pw-wrap">
+            <input name="personal" id="personal" type="password" minlength="4" required autocomplete="off">
+            <button type="button" class="eye" data-target="personal" aria-label="הצגת הקוד">👁️</button>
+        </span>
+    </label>
+
+    <label id="confirm-wrap">
+        אימות קוד אישי
+        <span class="pw-wrap">
+            <input name="confirm" id="confirm" type="password" minlength="4" autocomplete="off">
+            <button type="button" class="eye" data-target="confirm" aria-label="הצגת הקוד">👁️</button>
+        </span>
+    </label>
+
+    <p class="hint" id="returning-note">בכניסה הראשונה בוחרים קוד אישי, ובכניסות הבאות מקלידים את אותו קוד. ככה אף אחד אחר לא יוכל להיכנס בשמכם.</p>
+
+    <button class="btn">גלו למי אתם גמדים 🎁</button>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    var select = document.getElementById("name");
+    var confirmWrap = document.getElementById("confirm-wrap");
+    var confirmInput = document.getElementById("confirm");
+    var personalInput = document.getElementById("personal");
+    var firstNote = document.getElementById("first-note");
+    var returningNote = document.getElementById("returning-note");
+    var personalLabel = document.getElementById("personal-label");
+
+    function update() {
+        var option = select.options[select.selectedIndex];
+        var chosen = option && option.value !== "";
+        var isNew = chosen && option.getAttribute("data-new") === "1";
+
+        confirmWrap.hidden = !isNew;
+        confirmInput.required = isNew;
+        firstNote.hidden = !isNew;
+        returningNote.hidden = chosen;
+        personalLabel.textContent = isNew ? "בחירת קוד אישי" : "קוד אישי";
+        if (!isNew) {
+            confirmInput.value = "";
+        }
+    }
+
+    function checkMatch() {
+        if (!confirmWrap.hidden && confirmInput.value && confirmInput.value !== personalInput.value) {
+            confirmInput.setCustomValidity("הקודים לא זהים");
+        } else {
+            confirmInput.setCustomValidity("");
+        }
+    }
+
+    select.addEventListener("change", update);
+    personalInput.addEventListener("input", checkMatch);
+    confirmInput.addEventListener("input", checkMatch);
+
+    document.querySelectorAll(".eye").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            var input = document.getElementById(btn.getAttribute("data-target"));
+            var show = input.type === "password";
+            input.type = show ? "text" : "password";
+            btn.textContent = show ? "🙈" : "👁️";
+        });
+    });
+
+    update();
+</script>
+{% endblock %}

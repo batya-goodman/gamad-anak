@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>פתיחת משחק חדש</h1>
+<p class="sub">מוסיפים את המשתתפים, ההגרלה קורית מיד, ושולחים לכולם קישור.</p>
+
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+
+<form action="{{ url_for('create_game') }}" method="post">
+    <label>
+        שם המשחק
+        <input name="game_name" value="{{ game_name or '' }}" placeholder="למשל: המשפחה 2026" required>
+    </label>
+
+    <label>
+        סיסמה למשחק
+        <input name="pin" value="{{ pin or '' }}" placeholder="קוד שתשלחו לכל המשתתפים" required autocomplete="off">
+    </label>
+
+    <div class="names-block">
+        <div class="names-title">
+            <span>המשתתפים</span>
+            <span class="count" id="count"></span>
+        </div>
+
+        <div id="names" class="names">
+            {% for n in (names if names else ['', '', '']) %}
+            <div class="name-row">
+                <span class="avatar">🙂</span>
+                <input name="names" value="{{ n }}" placeholder="שם המשתתף" autocomplete="off">
+                <button type="button" class="remove" aria-label="מחיקה">✕</button>
+            </div>
+            {% endfor %}
+        </div>
+
+        <button type="button" id="add" class="add">＋ הוספת משתתף</button>
+    </div>
+
+    <button class="btn">פתח משחק והגרל ✨</button>
+</form>
+
+<template id="row-template">
+    <div class="name-row new">
+        <span class="avatar">🙂</span>
+        <input name="names" placeholder="שם המשתתף" autocomplete="off">
+        <button type="button" class="remove" aria-label="מחיקה">✕</button>
+    </div>
+</template>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    var list = document.getElementById("names");
+    var template = document.getElementById("row-template");
+    var avatars = ["🙂", "😄", "🥳", "😎", "🤗", "😊", "🤩", "😺", "🐻", "🦊", "🐼", "🐸"];
+
+    function refresh() {
+        var rows = list.querySelectorAll(".name-row");
+        rows.forEach(function (row, i) {
+            row.querySelector(".avatar").textContent = avatars[i % avatars.length];
+            row.querySelector(".remove").disabled = rows.length <= 1;
+        });
+        var filled = Array.from(list.querySelectorAll("input")).filter(function (inp) {
+            return inp.value.trim() !== "";
+        }).length;
+        document.getElementById("count").textContent = filled + " משתתפים";
+    }
+
+    function addRow() {
+        var row = template.content.firstElementChild.cloneNode(true);
+        list.appendChild(row);
+        refresh();
+        row.querySelector("input").focus();
+    }
+
+    document.getElementById("add").addEventListener("click", addRow);
+
+    list.addEventListener("click", function (e) {
+        if (e.target.classList.contains("remove")) {
+            e.target.closest(".name-row").remove();
+            refresh();
+        }
+    });
+
+    list.addEventListener("input", refresh);
+
+    list.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && e.target.tagName === "INPUT") {
+            e.preventDefault();
+            var rows = list.querySelectorAll(".name-row");
+            if (e.target.closest(".name-row") === rows[rows.length - 1]) {
+                addRow();
+            } else {
+                e.target.closest(".name-row").nextElementSibling.querySelector("input").focus();
+            }
+        }
+    });
+
+    refresh();
+</script>
+{% endblock %}

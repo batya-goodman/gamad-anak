@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>שלום! 👋</h1>
+<p class="sub">מגרילים מי קונה מתנה למי, וכל אחד רואה רק את מי שהוא קיבל.</p>
+
+<div class="choices">
+    <a href="{{ url_for('new_game') }}" class="choice">
+        <span class="choice-icon">🎲</span>
+        <span class="choice-text">
+            <strong>פתיחת משחק חדש</strong>
+            <span>מכניסים שמות ומגרילים</span>
+        </span>
+        <span class="choice-arrow">←</span>
+    </a>
+
+    <div class="choice join-box">
+        <div class="join-head">
+            <span class="choice-icon mint">🤝</span>
+            <span class="choice-text">
+                <strong>הצטרפות למשחק</strong>
+                <span>מדביקים את הקישור או את קוד המשחק</span>
+            </span>
+        </div>
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form action="{{ url_for('find') }}" method="post" class="join-form">
+            <input name="game" value="{{ game or '' }}" placeholder="קישור או קוד" required autocomplete="off" dir="auto">
+            <button class="btn small">הצטרפות</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
