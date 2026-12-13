@@ -3,7 +3,7 @@ A Secret Santa style gift exchange website:
 each player secretly draws another player to buy a gift for or write a note to. 
 
 
-## Live web
+## Live site
 https://gamadanak.pythonanywhere.com
 
 ## Features
@@ -21,5 +21,7 @@ so no one can draw themselves.
 Python (Flask), SQLite, HTML/CSS, JavaScript
 
 ## Run locally
+```
 pip install flask
 python gamad_anak.py
+```
